@@ -2,12 +2,12 @@ A colleague of mine wrote <a href="https://github.com/nallick/UIUTest" target="_
 
 So in many of our projects that have to function at a large scale and have quite a bit of gherkin we combined CucumberSwift and UIUTest for some really cool results!
 
-SETUP:
+### SETUP:
 
-Podfile:
+#### Podfile:
 ```ruby
 def shared_pods
-#production pods go here
+    #production pods go here
 end
 
 target 'App' do
@@ -30,4 +30,36 @@ target 'AppCucumberTests' do
   pod 'UIUTest'
   pod 'CucumberSwift'
 end
+```
+
+#### XCode Setup
+Same thing, PrincipalClass in `Info.plist` of `AppCucumberTests` gets set to `CucumberSwift.Cucumber`. There's always a weird tendency for people to lowercase the name of their features folder so the plist should also contain  `FeaturesPath` with the relative path to the folder (in our case `specs/features`)
+
+#### Magic Happens Here
+The `AppCucumberTests.swift` file looks something like this
+```swift
+import XCTest
+import UIUTest
+import CucumberSwift
+
+@testable import App
+
+class Findme { }
+
+extension Cucumber : StepImplementation {
+    public var bundle: Bundle {
+        return Bundle(for: Findme.self)
+    }
+
+    public func setupSteps() {
+        BeforeScenario { _ in
+            UIViewController.initializeTestable()
+        }
+        AfterScenario { _ in
+            UIViewController.flushPendingTestArtifacts()
+        }
+        setupEnrollmentTests() //this is a method that lives in a different file with the Given(regex, closure) syntax. These setup methods usually contain all the implementation needed for a .feature file
+    }
+}
+
 ```
