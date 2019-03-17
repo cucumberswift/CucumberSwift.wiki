@@ -8,7 +8,7 @@ CucumberSwift is a lightweight Swift only Cucumber implementation. It was born o
 * [Installation](installation)
 * [How do I use it?](how-do-i-use-it)
 * [XCTest Integration](xctest-integration)
-* [CucumberSwift + UIUTest: A winning combination](uiutest-integration)
+* [CucumberSwift + UIUTest: A winning combination](https://github.com/Tyler-Keith-Thompson/CucumberSwift/wiki/CucumberSwift---UIUTest:-A-winning-combination)
 * [Generated step stubs](generated-step-stubs)
 * [Hooks](hooks)
 * [Tags](tags)
