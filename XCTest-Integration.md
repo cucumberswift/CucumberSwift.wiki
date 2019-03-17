@@ -19,7 +19,9 @@ There are 2 ways of defining this:
 ##### Globally:
 ```swift
 extension Cucumber: StepImplementation {
-    public var continueTestingAfterFailure = true
+    public var continueTestingAfterFailure:Bool {
+        return true
+    }
 }
 ```
 
