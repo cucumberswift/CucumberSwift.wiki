@@ -10,5 +10,4 @@ CucumberSwift is a lightweight Swift only Cucumber implementation. It was born o
 * [Generated step stubs](generated-step-stubs)
 * [Hooks](hooks)
 * [Tags](tags)
-* [Data Tables](data-tables)
 * [Gherkin Syntax Highlighting](gherkin-syntax-highlighting)
