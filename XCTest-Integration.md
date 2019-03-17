@@ -11,7 +11,8 @@ Given("some precondition") { _, _ in
 ```
 
 ### ContinueAfterFailure
-This can be a hot button topic, should a test stop executing as soon as it hits a failure, or should it keep going.
+This can be a hot button topic, should a step stop executing as soon as it hits a failure, or should it keep going.
+
 NOTE: `After` hooks will still be executed regardless of this setting
 
 There are 2 ways of defining this:
