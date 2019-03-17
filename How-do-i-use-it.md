@@ -72,7 +72,7 @@ Feature: Some terse yet descriptive text of what is desired
 ```
 
 Steps can be hooked up like normal for example:
-```
+```swift
 var username:String?
 var password:String?
 //in case you're not regex savvy (.*?) simply matches 0 or more characters, so it'd grab "Dave" in this step the first time and "Bob" the second time
