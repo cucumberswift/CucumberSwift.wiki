@@ -6,8 +6,9 @@ The documentation in the README was starting to get too big so this is an opport
 CucumberSwift is a lightweight Swift only Cucumber implementation. It was born out of frustration with current iOS Cucumber implementations. The whole goal is to make it easy to install and easy to use, so please feel free to give feedback.
 
 * [Installation](installation)
-* [CucumberSwift + UIUTest: A winning combination](uiutest-integration)
 * [How do I use it?](how-do-i-use-it)
+* [XCTest Integration](xctest-integration)
+* [CucumberSwift + UIUTest: A winning combination](uiutest-integration)
 * [Generated step stubs](generated-step-stubs)
 * [Hooks](hooks)
 * [Tags](tags)
