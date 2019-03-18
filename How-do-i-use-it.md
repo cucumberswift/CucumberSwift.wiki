@@ -36,7 +36,7 @@ extension Cucumber: StepImplementation {
         But("Something (matches|matched)") { (matches, _) in
             //assuming match is "Something matched"
             print(matches[0]) //Something matched
-            print(matches[1]) //matched
+            XCTAssert(matches[1], "matched") //true
         }
 
         MatchAll("Something (matches|matched)") { (matches, _) in
