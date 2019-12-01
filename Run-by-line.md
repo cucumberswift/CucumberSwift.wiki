@@ -7,7 +7,7 @@ public func shouldRunWith(scenario:Scenario?, tags: [String]) -> Bool {
 }
 ```
 
-If for some reason you need to run an entire feature at a line first really example whether you should have multiple feature in the same file...but the library supports it
+If for some reason you need to run an entire feature at a line level, first really examine whether you should have multiple features in the same file...but the library supports it
 
 ```swift
 public func shouldRunWith(scenario:Scenario?, tags: [String]) -> Bool {
