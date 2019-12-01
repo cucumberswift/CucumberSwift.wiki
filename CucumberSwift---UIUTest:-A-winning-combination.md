@@ -66,4 +66,4 @@ extension Cucumber : StepImplementation {
 ```
 
 #### What was the result?
-We saw a huge performance increase using this over XCUITest but got the same value for those tests. At the time we went from about 20 minutes of UI test execution time to about 2 minutes. We chose not to mock our dependencies which is why these tests didn't run in a matter of seconds.
+We saw a huge performance increase using this over XCUITest but got the same value for those tests. At the time we went from about 20 minutes of UI test execution time to about 2 minutes. We chose not to mock our network calls which is why these tests didn't run in a matter of seconds.
