@@ -1,6 +1,6 @@
 You leverage Swift's own conditional logic to decide what tags you want to run. Simply use your current extension of Cucumber that conforms to StepImplementation and implement the following optional method
 ```swift
-public func shouldRunWith(tags: [String]) -> Bool {
+public func shouldRunWith(scenario:Scenario?, tags: [String]) -> Bool {
     return tags.contains("MyTag")
 }
 ```
