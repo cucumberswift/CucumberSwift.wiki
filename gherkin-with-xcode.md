@@ -20,7 +20,7 @@ end
 ```
 
 ### Gherkin Snippets
-CucumberSwift supports gherkin code snippets! This allows for easy automcplete or a drag-and-drop gherkin block to easily create new features and scenarios. In order to take advantage of it add this line to your podfile:
+CucumberSwift supports gherkin code snippets! This allows for easy autocomplete or a drag-and-drop gherkin block to easily create new features and scenarios. In order to take advantage of it add this line to your podfile:
 ```ruby
 pod 'CucumberSwift/snippets'
 ```
