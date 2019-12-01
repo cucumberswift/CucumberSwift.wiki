@@ -35,7 +35,7 @@ end
 #### XCode Setup
 When adding your `AppCucumberTests` target make sure to add it as a `Unit Testing Bundle`
 
-Same thing, PrincipalClass in `Info.plist` of `AppCucumberTests` gets set to `CucumberSwift.Cucumber`. There's always a weird tendency for people to lowercase the name of their features folder so the plist should also contain  `FeaturesPath` with the relative path to the folder (in our case `specs/features`)
+There's always a weird tendency for people to lowercase the name of their features folder so the plist should contain  `FeaturesPath` with the relative path to the folder (e.g. `specs/features`)
 
 #### Magic Happens Here
 The `AppCucumberTests.swift` file looks something like this
