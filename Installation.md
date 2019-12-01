@@ -10,16 +10,6 @@ Add this line to your cartfile:
     github "Tyler-Keith-Thompson/CucumberSwift"
 ```
 
-#### XCode
-After you install CucumberSwift open the info.plist file of your **test** target. You'll want the set the `Principal Class` to `CucumberSwift.Cucumber`. If you prefer editing your plists from source it should look like this:
-```xml
-	<key>NSPrincipalClass</key>
-	<string>CucumberSwift.Cucumber</string>
-```
-
-![image](https://github.com/Tyler-Keith-Thompson/CucumberSwift/blob/master/CucumberSetup.gif)
-
-
 #### How to set up my gherkin
 Drag and drop your `Features` folder into your **test** target. Please make sure to create a folder reference, not a group.
 
