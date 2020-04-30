@@ -46,11 +46,10 @@ import CucumberSwift
 
 @testable import App
 
-class Findme { }
-
 extension Cucumber : StepImplementation {
     public var bundle: Bundle {
-        return Bundle(for: Findme.self)
+        class ThisBundle { }
+        return Bundle(for: ThisBundle.self)
     }
 
     public func setupSteps() {
