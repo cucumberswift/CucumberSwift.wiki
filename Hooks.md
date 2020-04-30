@@ -7,6 +7,11 @@ import XCTest
 import CucumberSwift
 
 extension Cucumber: StepImplementation {
+    public var bundle: Bundle {
+        class ThisBundle { }
+        return Bundle(for: ThisBundle.self)
+    }
+
     public func setupSteps() {
         BeforeFeature { feature in
             //called once before the feature, but can be setup in more than 1 file.
