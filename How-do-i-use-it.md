@@ -7,6 +7,11 @@ import XCTest
 import CucumberSwift
 
 extension Cucumber: StepImplementation {
+    public var bundle: Bundle {
+        class ThisBundle { }
+        return Bundle(for: ThisBundle.self)
+    }
+
     public func setupSteps() {
         //Step definitions
         Given("Something (matches|matched)") { (matches, _) in
@@ -114,6 +119,11 @@ import XCTest
 import CucumberSwift
 
 extension Cucumber: StepImplementation {
+    public var bundle: Bundle {
+        class ThisBundle { }
+        return Bundle(for: ThisBundle.self)
+    }
+
     public func setupSteps() {
         Given("^a simple data table$") { (_, step) in
             let dt = step.dataTable!
