@@ -17,3 +17,6 @@ Drag and drop your `Features` folder into your **test** target. Please make sure
 Not to fear! Info.plist is here! Just set the `FeaturesPath` property to the relative path to your folder. (Defaults to: Features)
 
 NOTE: This is a case sensitive search
+
+#### How to set up my swift
+Check out the [getting started guide](https://github.com/Tyler-Keith-Thompson/CucumberSwift/wiki/How-do-i-use-it) for help setting up your swift code.
