@@ -11,7 +11,10 @@ Add this line to your cartfile:
 ```
 
 #### How to set up my gherkin
+For `.feature` files:
 Drag and drop your `Features` folder into your **test** target. Please make sure to create a folder reference, not a group.
+
+or you can use [The DSL](Gherkin-DSL-for-Swift)
 
 #### My folder isn't called "Features", what do I do?
 Not to fear! Info.plist is here! Just set the `FeaturesPath` property to the relative path to your folder. (Defaults to: Features)
