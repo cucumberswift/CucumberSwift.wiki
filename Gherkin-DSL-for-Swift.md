@@ -37,6 +37,28 @@ Scenario("title", tags: ["tag1", "tag2"]) {
 }
 ```
 
+> NOTE: Once again be aware that a `Scenario` must be defined as part of a `Feature` if it is going to execute.
+
+### Defining Scenario Outlines
+Scenario Outlines are special type that generate multiple `Scenario`s. They always have an `Examples` array attached to them that is used to create 1 `Scenario` per example. 
+
+Example:
+```swift
+ScenarioOutline("SomeTitle", headers: (first:String, last:String, balance:Double).self,
+                steps: { (first, last, balance) in
+    Given(a: personNamed(first, last))
+    When(I: searchFor(last))
+    Then(I: seeABalanceOf(balance))
+}, examples: {
+    [
+        (first: "John", last: "Doe", balance: 0),
+        (first: "Jane", last: "Doe", balance: 10.50),
+    ]
+})
+```
+
+The `headers` property is where you describe a type. I recommend a tuple, like the example. This reads somewhat similarly to Gherkin you'd find in a `.feature` file. The `examples` closure must return an array of that type. Finally the `steps` closure is called once per example, with the data in that example. 
+
 ### Current Limitations
 - Running a specific example by line
 - Rules
