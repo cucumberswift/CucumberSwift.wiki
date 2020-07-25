@@ -169,6 +169,9 @@ extension Cucumber: StepImplementation {
 ```
 
 ### Current Limitations
+#### Backgrounds
+Backgrounds are not supported yet, they're upcoming.
+
 #### Running a specific example in a Scenario Outline by line
 While running by line *is* supported trying to use that feature to run a specific example in a `ScenarioOutline` isn't particularly reasonable. Examples *could* be defined inline, or maybe they're all defined on the same line, or maybe they're extracted into a different file altogether. Because this extreme flexibility is possible in the DSL running a specific example by line is only supported when using `.feature` files.
 
