@@ -4,6 +4,7 @@ CucumberSwift is a lightweight Swift only Cucumber implementation for iOS, tvOS,
 * [Installation](installation)
   * [Plist Options](plist-options)
 * [How do I use it?](how-do-i-use-it)
+  * [Gherkin DSL for Swift](swift-dsl)
 * [XCTest Integration](xctest-integration)
 * [CucumberSwift + UIUTest: A winning combination](https://github.com/Tyler-Keith-Thompson/CucumberSwift/wiki/CucumberSwift---UIUTest:-A-winning-combination)
 * [Generated step stubs](generated-step-stubs)
