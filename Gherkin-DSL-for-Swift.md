@@ -162,6 +162,26 @@ extension Cucumber: StepImplementation {
 ```
 
 ### Current Limitations
-- Running a specific example by line
-- Rules
-- step datatables
+#### Running a specific example in a Scenario Outline by line
+While running by line *is* supported trying to use that feature to run a specific example in a `ScenarioOutline` isn't particularly reasonable. Examples *could* be defined inline, or maybe they're all defined on the same line, or maybe they're extracted into a different file altogether. Because this extreme flexibility is possible in the DSL running a specific example by line is only supported when using `.feature` files.
+
+#### Step DataTables
+After a lot of thought if a DataTable is desired on a step the implementor can handle that. While we could take an approach similar to `ScenarioOutline` it'd require giving up on things like the `@autoclosure` in steps. These things are in place specifically to help guide people towards writing idiomatic Gherkin in Swift. DataTables do not seem like they're a useful enough feature to warrant that.
+
+#### DocStrings
+Swift supports multi-line strings which are *very* similar to DocStrings. The difference is that DocStrings in Gherkin can have a type, 
+
+Example:
+```Gherkin
+"""<xml>
+<node>thing</node>
+"""
+```
+
+Similar to the discussion on DataTables, this just doesn't seem like it's really worth a whole customized part of the DSL for. If you'd like to use multi-line strings that is already supported, if those has a specific type associated with them, that seems like something the implementor can handle easily.
+
+#### Localization
+Localization is not commonly supported when creating APIs. However because Cucumber often ships with a JSON file that describes different supported languages and their mappings to specific keywords this might be a possibility. This'll take some more thought/time before implementation.
+
+#### Rules
+Rules just simply haven't been addressed yet. They are a less-frequently used feature of Gherkin, so they were lower in priority to implement.
