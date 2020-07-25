@@ -119,7 +119,7 @@ extension Cucumber: StepImplementation {
             ScenarioOutline({ "Before \($0) hook works correctly" }, headers: String.self, steps: { scn in
                 Given(I: haveABeforeScenarioHook())
                 When(I: runTheTests())
-                Then(beforeScenarioGetsCalledOncePerScenario(withTitle: "Before \(scn) hook works correctly"))
+                Then(beforeScenarioGetsCalledOnScenario(withTitle: "Before \(scn) hook works correctly"))
             }, examples: {
                 [
                     "scenario",
