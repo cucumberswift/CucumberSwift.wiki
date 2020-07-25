@@ -67,7 +67,8 @@ Some `ScenarioOutline`s should have a title that changes per `example` too. To m
 
 Example:
 ```swift
-ScenarioOutline("\($0.first)'s balance is accurate", headers: (first:String, last:String, balance:Double).self,
+ScenarioOutline("\($0.first)'s balance is accurate", 
+                headers: (first:String, last:String, balance:Double).self,
                 steps: { (first, last, balance) in
     Given(a: personNamed(first, last))
     When(I: searchFor(last))
