@@ -100,7 +100,21 @@ Feature("title", tags: ["t1", "t2"]) {
 }
 ```
 
-Descriptions are a special kind of `Scenario` that does not require steps. It's purely there to add context.
+**Backgrounds** are a special kind of `Scenario` without a title, that add all of their steps to the *beginning* of all other scenarios in a `Feature`
+Example:
+```swift
+Feature("F1") {
+    Background {
+        Given(I: print("B1"))
+    }
+    Scenario("SC1") {
+        //will execute Given(I: print("B1")) first
+        When(I: print("S1"))
+    }
+}
+```
+
+**Descriptions** are a special kind of `Scenario` that does not require steps. It's purely there to add context.
 
 Example:
 ```swift
@@ -146,6 +160,10 @@ extension Cucumber: StepImplementation {
                Business rules that govern the scope of the feature
                Any additional information that will make the feature easier to understand
              """)
+
+            Background {
+                Given(I: print("This runs before the steps in all scenarios"))
+            }
             
             Scenario("Some determinable business situation", tags:["t1"]) {
                 Given(some: precondition())
@@ -169,9 +187,6 @@ extension Cucumber: StepImplementation {
 ```
 
 ### Current Limitations
-#### Backgrounds
-Backgrounds are not supported yet, they're upcoming.
-
 #### Running a specific example in a Scenario Outline by line
 While running by line *is* supported trying to use that feature to run a specific example in a `ScenarioOutline` isn't particularly reasonable. Examples *could* be defined inline, or maybe they're all defined on the same line, or maybe they're extracted into a different file altogether. Because this extreme flexibility is possible in the DSL running a specific example by line is only supported when using `.feature` files.
 
