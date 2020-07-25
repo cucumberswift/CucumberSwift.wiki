@@ -91,6 +91,13 @@ Feature("title") {
         Given(I: print("Hello World!"))
     }
 }
+
+//with tags
+Feature("title", tags: ["t1", "t2"]) {
+    Scenario("scnTitle") {
+        Given(I: print("Hello World!"))
+    }
+}
 ```
 
 Descriptions are a special kind of `Scenario` that does not require steps. It's purely there to add context.
