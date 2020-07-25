@@ -88,6 +88,10 @@ extension Cucumber: StepImplementation {
         return Bundle(for: This.self)
     }
 
+    public func shouldRunWith(scenario: Scenario?, tags: [String]) -> Bool {
+        return tags.contains("t1")
+    }
+
     func setupHooks() { //NOTE: These hooks also work with the DSL
         BeforeFeature { feature in }
         BeforeScenario { scenario in }
@@ -106,7 +110,7 @@ extension Cucumber: StepImplementation {
                Any additional information that will make the feature easier to understand
              """)
             
-            Scenario("Some determinable business situation") {
+            Scenario("Some determinable business situation", tags:["t1"]) {
                 Given(some: precondition())
                 When(some: actionByTheActor())
                 Then(some: testableOutcomeIs(.achieved))
