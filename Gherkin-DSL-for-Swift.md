@@ -1,0 +1,1 @@
+Sometimes there's a preference to keep everything in Swift instead of trying to point to `.feature` files.
