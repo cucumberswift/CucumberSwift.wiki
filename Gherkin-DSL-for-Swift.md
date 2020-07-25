@@ -10,6 +10,8 @@ extension Cucumber: StepImplementation {
 }
 ```
 
+> NOTE: these features also obey the optional `shouldRunWith` method. Including the ability to specify lines you want run. You can treat this largely the same as using `.feature` files.
+
 ### Defining Steps
 Steps in the DSL are defined using an `@autoclosure`. It's important to understand this means you can provide a single void function, but not a closure. This is on purpose because idiomatic Gherkin is 1 line per step. 
 
@@ -58,6 +60,72 @@ ScenarioOutline("SomeTitle", headers: (first:String, last:String, balance:Double
 ```
 
 The `headers` property is where you describe a type. I recommend a tuple, like the example. This reads somewhat similarly to Gherkin you'd find in a `.feature` file. The `examples` closure must return an array of that type. Finally the `steps` closure is called once per example, with the data in that example. 
+
+Some `ScenarioOutline`s should have a title that changes per `example` too. To make that happen there is a title closure you can use. 
+> NOTE: As you're writing a `ScenarioOutline` with a title closure the compiler won't be able to determine the type right away. Finish defining the `ScenarioOutline` before trying to fix any errors it throws.
+
+Example:
+```swift
+ScenarioOutline("\($0.first)'s balance is accurate", headers: (first:String, last:String, balance:Double).self,
+                steps: { (first, last, balance) in
+    Given(a: personNamed(first, last))
+    When(I: searchFor(last))
+    Then(I: seeABalanceOf(balance))
+}, examples: {
+    [
+        (first: "John", last: "Doe", balance: 0),
+        (first: "Jane", last: "Doe", balance: 10.50),
+    ]
+})
+```
+
+### Putting it all together
+Here's an example of how this works altogether.
+```swift
+extension Cucumber: StepImplementation {
+    public var bundle: Bundle {
+        class This { }
+        return Bundle(for: This.self)
+    }
+
+    func setupHooks() { //NOTE: These hooks also work with the DSL
+        BeforeFeature { feature in }
+        BeforeScenario { scenario in }
+        BeforeStep { step in }
+        AfterStep { step in }
+        AfterScenario { scenario in }
+        AfterFeature { feature in }
+    }
+    
+    public func setupSteps() {
+        setupHooks()
+        Feature("Some terse yet descriptive text of what is desired") {
+            Description("""
+               Textual description of the business value of this feature
+               Business rules that govern the scope of the feature
+               Any additional information that will make the feature easier to understand
+             """)
+            
+            Scenario("Some determinable business situation") {
+                Given(some: precondition())
+                When(some: actionByTheActor())
+                Then(some: testableOutcomeIs(.achieved))
+            }
+            
+            ScenarioOutline({ "Before \($0) hook works correctly" }, headers: String.self, steps: { scn in
+                Given(I: haveABeforeScenarioHook())
+                When(I: runTheTests())
+                Then(beforeScenarioGetsCalledOncePerScenario(withTitle: "Before \(scn) hook works correctly"))
+            }, examples: {
+                [
+                    "scenario",
+                    "scenario outline"
+                ]
+            })
+        }
+    }
+}
+```
 
 ### Current Limitations
 - Running a specific example by line
