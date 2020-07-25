@@ -46,7 +46,8 @@ Scenario Outlines are special type that generate multiple `Scenario`s. They alwa
 
 Example:
 ```swift
-ScenarioOutline("SomeTitle", headers: (first:String, last:String, balance:Double).self,
+ScenarioOutline("SomeTitle", 
+                headers: (first:String, last:String, balance:Double).self,
                 steps: { (first, last, balance) in
     Given(a: personNamed(first, last))
     When(I: searchFor(last))
