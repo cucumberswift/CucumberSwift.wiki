@@ -79,6 +79,34 @@ ScenarioOutline("\($0.first)'s balance is accurate", headers: (first:String, las
 })
 ```
 
+### Defining Features
+Features are the top-level object for all Gherkin. Features have a title, optional tags, and a series of Scenarios. They use a function builder (much like SwiftUI) to give a friendly API. That comes with 2 important caveats. The first is you *must* supply some Scenarios in the closure, you cannot define an empty `Feature`. The second is that function builders are relatively new. This means that error handling around them isn't very friendly yet. If you find yourself seeing an `abort trap 6` or `segmentation fault` error try extracting that code out of the `Feature` closure, and seeing if you can get it working in isolation, then add it back.
+
+Example:
+```swift
+Feature("title") {
+    Scenario("scnTitle") {
+        Given(I: print("Hello World!"))
+    }
+}
+```
+
+Descriptions are a special kind of `Scenario` that does not require steps. It's purely there to add context.
+
+Example:
+```swift
+Feature("Some terse yet descriptive text of what is desired") {
+    Description("""
+        Textual description of the business value of this feature
+        Business rules that govern the scope of the feature
+        Any additional information that will make the feature easier to understand
+    """)
+    Scenario("scnTitle") {
+        Given(I: print("Hello World!"))
+    }
+}
+```
+
 ### Putting it all together
 Here's an example of how this works altogether.
 ```swift
