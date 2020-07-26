@@ -234,6 +234,3 @@ Similar to the discussion on DataTables, this just doesn't seem like it's really
 
 #### Localization
 Localization is not commonly supported when creating APIs. However because Cucumber often ships with a JSON file that describes different supported languages and their mappings to specific keywords this might be a possibility. This'll take some more thought/time before implementation.
-
-#### Rules
-Rules just simply haven't been addressed yet. They are a less-frequently used feature of Gherkin, so they were lower in priority to implement.
