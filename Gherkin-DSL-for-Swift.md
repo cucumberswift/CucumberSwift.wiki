@@ -130,6 +130,33 @@ Feature("Some terse yet descriptive text of what is desired") {
 }
 ```
 
+### Defining Rules
+Rules are a Gherkin v6 feature [find out more](https://cucumber.io/docs/gherkin/reference/). This document won't posit on their value or their readability, instead it's going to focus on their functionality. They allow you group together `Scenario`s and have multiple levels of `Background` steps.
+
+Example:
+```swift
+Feature("F1") {
+    Background {
+        Given(I: print("B1"))
+    }
+    Rule("R1") {
+        Background {
+            Given(I: print("B2"))
+        }
+        Scenario("SC1") {
+            //First it executes: Given(I: print("B1"))
+            //Then it executes: Given(I: print("B2"))
+            Given(I: print("S1"))
+        }
+    }
+    Scenario("SC2") {
+        //First it executes: Given(I: print("B1"))
+        Given(I: print("S2"))
+    }
+}
+```
+
+
 ### Putting it all together
 Here's an example of how this works altogether.
 ```swift
