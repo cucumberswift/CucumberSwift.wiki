@@ -225,6 +225,9 @@ extension Cucumber: StepImplementation {
 }
 ```
 
+### Localization
+Localization is not commonly supported when creating APIs. However because Cucumber ships with a JSON file that describes different supported languages and their mappings to specific keywords this became a possibility. Non-English Gherkin is prefixed by its language code `BG_Пример` won't read quite as well as `Пример` but it was necessary to avoid a truly shocking amount of conflicts. 
+
 ### Current Limitations
 #### Running a specific example in a Scenario Outline by line
 While running by line *is* supported trying to use that feature to run a specific example in a `ScenarioOutline` isn't particularly reasonable. Examples *could* be defined inline, or maybe they're all defined on the same line, or maybe they're extracted into a different file altogether. Because this extreme flexibility is possible in the DSL running a specific example by line is only supported when using `.feature` files.
@@ -243,6 +246,3 @@ Example:
 ```
 
 Similar to the discussion on DataTables, this just doesn't seem like it's really worth a whole customized part of the DSL. If you'd like to use multi-line strings that is already supported, if those has a specific type associated with them, that seems like something the implementor can handle easily.
-
-#### Localization
-Localization is not commonly supported when creating APIs. However because Cucumber often ships with a JSON file that describes different supported languages and their mappings to specific keywords this might be a possibility. This'll take some more thought/time before implementation.
