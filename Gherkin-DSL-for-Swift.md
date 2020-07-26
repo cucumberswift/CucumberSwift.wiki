@@ -12,6 +12,16 @@ extension Cucumber: StepImplementation {
 
 > NOTE: these features also obey the optional `shouldRunWith` method. Including the ability to specify lines you want run. You can treat this largely the same as using `.feature` files.
 
+#### If you are using Swift 5.3 (Xcode 12):
+I suggest you make use of the new `[self]` closure semantics to avoid having to either sprinkle `self.` everywhere or having to come up with ways to avoid having to put `self.` everywhere. 
+
+Example:
+```swift
+Scenario("") { [self] in
+    Given(some: precondition()) //no self.precondition()
+}
+```
+
 ### Defining Steps
 Steps in the DSL are defined using an `@autoclosure`. It's important to understand this means you can provide a single void function, but not a closure. This is on purpose because idiomatic Gherkin is 1 line per step. 
 
