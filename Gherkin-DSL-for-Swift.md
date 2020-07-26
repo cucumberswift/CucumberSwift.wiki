@@ -27,7 +27,9 @@ Steps in the DSL are defined using an `@autoclosure`. It's important to understa
 
 Example:
 ```swift
-func userExists(withName: String) { //logic }
+func userExists(withName: String) { 
+    //logic 
+}
 //Step definition:
 Given(a: userExists(withName: "John Doe"))
 ```
