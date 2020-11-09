@@ -10,6 +10,12 @@ Add this line to your cartfile:
     github "Tyler-Keith-Thompson/CucumberSwift"
 ```
 
+#### Swift Package Manager
+To use the CucumberSwift in a SwiftPM project, add the following line to the dependencies in your Package.swift file:
+```Swift
+.package(url: "https://github.com/Tyler-Keith-Thompson/CucumberSwift"),
+```
+
 #### How to set up my gherkin
 For `.feature` files:
 Drag and drop your `Features` folder into your **test** target. Please make sure to create a folder reference, not a group.
