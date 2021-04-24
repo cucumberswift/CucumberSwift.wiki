@@ -43,6 +43,8 @@ extension Cucumber: StepImplementation {
 ### Execution Order
 If you never specify anything hooks will just execute in whatever order they appear in the code. However if you need specific control you can add a `priority` to hooks. The lower the priority, the earlier it executes. So a priority 1 executes before a priority 2.
 
+NOTE: If you do *not* specify an order hooks with no priority will execute *after* hooks with a priority
+
 ```swift
 import Foundation
 import XCTest
