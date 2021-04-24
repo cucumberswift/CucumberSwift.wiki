@@ -39,3 +39,31 @@ extension Cucumber: StepImplementation {
     }
 }
 ```
+
+### Execution Order
+If you never specify anything hooks will just execute in whatever order they appear in the code. However if you need specific control you can add a `priority` to hooks. The lower the priority, the earlier it executes. So a priority 1 executes before a priority 2.
+
+```swift
+import Foundation
+import XCTest
+import CucumberSwift
+
+extension Cucumber: StepImplementation {
+    public var bundle: Bundle {
+        class ThisBundle { }
+        return Bundle(for: ThisBundle.self)
+    }
+
+    public func setupSteps() {
+        // This hook will execute last, cause it uses UInt.max as a priority
+        BeforeFeature(priority: .max) { feature in
+            //called once before the feature, but can be setup in more than 1 file.
+        }
+        
+        // This hook executes first, even though it is declared second
+        BeforeFeature(priority: 1) { feature in
+            //called once before the feature, but can be setup in more than 1 file.
+        }
+    }
+}
+```
