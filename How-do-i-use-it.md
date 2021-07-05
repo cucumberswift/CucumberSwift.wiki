@@ -32,6 +32,7 @@ extension Cucumber: StepImplementation {
             XCTAssert(matches[1], "matched") //true
         }
 
+        // NOTE: You can also re-use the primary keyword that matches this, for example if the And comes After a Given, you'd use Given here.
         And("Something (matches|matched)") { (matches, _) in
             //assuming match is "Something matched"
             print(matches[0]) //Something matched
