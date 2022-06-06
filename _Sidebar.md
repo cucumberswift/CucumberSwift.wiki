@@ -3,7 +3,6 @@
 * [How do I use it?](how-do-i-use-it)
   * [Gherkin DSL for Swift](Gherkin-DSL-for-Swift)
 * [XCTest Integration](xctest-integration)
-* [Custom Reporters](Custom-Reporters)
 * [CucumberSwift + UIUTest: A winning combination](https://github.com/Tyler-Keith-Thompson/CucumberSwift/wiki/CucumberSwift---UIUTest:-A-winning-combination)
 * [Generated step stubs](generated-step-stubs)
 * [Hooks](hooks)
