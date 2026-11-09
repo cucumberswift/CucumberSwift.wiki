@@ -1,5 +1,3 @@
-# Roadmap
-
 CucumberSwift ships one feature in each release. Each 6.9.x patch release proves that one feature gives the same results with every build tool (SwiftPM, Xcode projects, Carthage and Bazel), both runners (XCTest and Swift Testing) and every supported platform. Each release's [milestone](https://github.com/cucumberswift/CucumberSwift/milestones) lists its issues.
 
 | Release | Feature |
