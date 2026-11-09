@@ -1,3 +1,4 @@
+* [Roadmap](Roadmap)
 * [Installation](installation)
   * [Plist Options](plist-options)
 * [How do I use it?](how-do-i-use-it)
